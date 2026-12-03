@@ -27,7 +27,7 @@ const Header = () => {
     <header className={styles.header}>
       <div className={styles.nameSec}>
         <h1 className={styles.name}>Aleksandr Muchin</h1>
-        <p className={styles.title}>React Frontend Developer</p>
+        <p className={styles.title}>Senior Frontend Developer</p>
       </div>
       <nav className={styles.nav}>
         <button onClick={() => scrollTo("projects")} className={styles.link}>
