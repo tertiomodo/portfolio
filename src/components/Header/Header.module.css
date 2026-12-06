@@ -16,8 +16,10 @@
   transition: none;
 }
 
-.logo:hover {
-  color: var(--color-text);
+@media (hover: hover) {
+  .logo:hover {
+    color: var(--color-text);
+  }
 }
 
 .nav {

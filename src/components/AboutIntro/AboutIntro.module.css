@@ -83,9 +83,11 @@
   color: var(--color-inverse);
 }
 
-.cv:hover {
-  color: var(--color-inverse);
-  background: var(--color-accent);
+@media (hover: hover) {
+  .cv:hover {
+    color: var(--color-inverse);
+    background: var(--color-accent);
+  }
 }
 
 .socials {

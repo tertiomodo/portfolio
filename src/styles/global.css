@@ -95,8 +95,10 @@ button {
     border-color var(--transition);
 }
 
-a:hover {
-  color: var(--color-accent);
+@media (hover: hover) {
+  a:hover {
+    color: var(--color-accent);
+  }
 }
 
 :focus-visible {

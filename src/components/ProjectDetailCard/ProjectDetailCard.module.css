@@ -90,9 +90,11 @@
   color: var(--color-inverse);
 }
 
-.primary:hover {
-  color: var(--color-inverse);
-  background: var(--color-accent);
+@media (hover: hover) {
+  .primary:hover {
+    color: var(--color-inverse);
+    background: var(--color-accent);
+  }
 }
 
 @media (max-width: 640px) {
