@@ -46,6 +46,8 @@ const projects = defineCollection({
       /** Lower comes first. */
       order: z.number().default(100),
       relatedPosts: z.array(reference("blog")).default([]),
+      /** `false` hides the case study page while keeping the Markdown body in the file. */
+      caseStudy: z.boolean().default(true),
     }),
 });
 

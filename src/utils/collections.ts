@@ -11,5 +11,6 @@ export async function getProjects(): Promise<CollectionEntry<"projects">[]> {
   return projects.sort((a, b) => a.data.order - b.data.order);
 }
 
-/** A project gets its own page only when its Markdown body (the case study) is not empty. */
-export const hasCaseStudy = (project: CollectionEntry<"projects">): boolean => Boolean(project.body?.trim());
+/** A project gets its own page only when its Markdown body (the case study) is not empty and `caseStudy` is not `false`. */
+export const hasCaseStudy = (project: CollectionEntry<"projects">): boolean =>
+  project.data.caseStudy && Boolean(project.body?.trim());

@@ -13,6 +13,7 @@ links:
   repo: https://github.com/tertiomodo/is-banana-rotten-server
 featured: true
 order: 1
+caseStudy: false
 ---
 
 ## Why I built it

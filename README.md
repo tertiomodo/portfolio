@@ -39,4 +39,4 @@ Formulas are rendered with KaTeX at build time; reading time is counted from the
 
 Add `src/content/projects/<slug>.md` with `title`, `summary`, `description`, `cover`, optional `highlights`, `stack`, `links` (`demo`, `repo`, `trespiral`), `featured` (shown on the home page),
 `order` and `relatedPosts` (post slugs). Text below the frontmatter becomes the case study page `/projects/<slug>/`;
-without it the project has no separate page.
+without it, or with `caseStudy: false`, the project has no separate page.
