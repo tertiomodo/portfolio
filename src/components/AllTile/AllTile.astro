@@ -1,0 +1,17 @@
+---
+import Icon from "@components/Icon/Icon.astro";
+import styles from "./AllTile.module.css";
+
+interface Props {
+  href: string;
+  label: string;
+  count: string;
+}
+
+const { href, label, count } = Astro.props;
+---
+
+<a href={href} class={styles.tile}>
+  <span class={styles.count}>{count}</span>
+  <span class={styles.label}>{label} <Icon name="chevron-right" size={18} /></span>
+</a>

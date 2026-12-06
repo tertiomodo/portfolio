@@ -1,0 +1,13 @@
+---
+import Icon from "@components/Icon/Icon.astro";
+import styles from "./BackLink.module.css";
+
+interface Props {
+  href: string;
+  label: string;
+}
+
+const { href, label } = Astro.props;
+---
+
+<a href={href} class={styles.link}><Icon name="chevron-left" />{label}</a>

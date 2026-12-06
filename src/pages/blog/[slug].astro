@@ -1,0 +1,37 @@
+---
+import type { GetStaticPaths } from "astro";
+import { render, type CollectionEntry } from "astro:content";
+import BaseLayout from "@layouts/BaseLayout.astro";
+import ArticleLayout from "@components/ArticleLayout/ArticleLayout.astro";
+import PostHeader from "@components/PostHeader/PostHeader.astro";
+import PostNav from "@components/PostNav/PostNav.astro";
+import Prose from "@components/Prose/Prose.astro";
+import { getPosts } from "@utils/collections";
+import "katex/dist/katex.min.css";
+
+export const getStaticPaths = (async () => {
+  const posts = await getPosts();
+  // Posts are newest first: the next (newer) post sits before, the previous (older) one after.
+  return posts.map((post, index) => ({
+    params: { slug: post.id },
+    props: { post, next: posts[index - 1], previous: posts[index + 1] },
+  }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  post: CollectionEntry<"blog">;
+  previous?: CollectionEntry<"blog">;
+  next?: CollectionEntry<"blog">;
+}
+
+const { post, previous, next } = Astro.props;
+const { Content } = await render(post);
+---
+
+<BaseLayout title={post.data.title} description={post.data.description} type="article" active="blog">
+  <ArticleLayout>
+    <PostHeader slot="header" post={post} />
+    <Prose><Content /></Prose>
+    <PostNav slot="after" previous={previous} next={next} />
+  </ArticleLayout>
+</BaseLayout>

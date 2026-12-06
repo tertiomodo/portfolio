@@ -1,0 +1,34 @@
+---
+import type { CollectionEntry } from "astro:content";
+import Cover from "@components/Cover/Cover.astro";
+import Tag from "@components/Tag/Tag.astro";
+import { formatDate } from "@utils/format";
+import styles from "./PostCard.module.css";
+
+interface Props {
+  post: CollectionEntry<"blog">;
+  showExcerpt?: boolean;
+  headingLevel?: "h2" | "h3";
+}
+
+const { post, showExcerpt = false, headingLevel: Heading = "h3" } = Astro.props;
+const { title, description, date, tags, cover, coverPosition, coverText, coverStyle } = post.data;
+---
+
+<a href={`/blog/${post.id}/`} class={styles.card}>
+  {
+    cover ? (
+      <Cover src={cover} alt="" position={coverPosition} class={styles.cover} widths={[400, 800]} sizes="(max-width: 640px) 100vw, 380px" />
+    ) : (
+      <div class:list={[styles.cover, styles.coverText, coverStyle === "math" && styles.coverMath]} aria-hidden="true">
+        {coverText ?? title}
+      </div>
+    )
+  }
+  <div class={styles.body}>
+    <div class={styles.tags}>{tags.map((tag) => <Tag tag={tag} />)}</div>
+    <Heading class={styles.title}>{title}</Heading>
+    {showExcerpt && <p class={styles.excerpt}>{description}</p>}
+    <time class={styles.date} datetime={date.toISOString()}>{formatDate(date)}</time>
+  </div>
+</a>

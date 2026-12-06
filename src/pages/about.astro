@@ -1,0 +1,51 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import AboutIntro from "@components/AboutIntro/AboutIntro.astro";
+import InfoRows, { type InfoRow } from "@components/InfoRows/InfoRows.astro";
+import Stack from "@components/Stack/Stack.astro";
+
+const experience: InfoRow[] = [
+  {
+    label: "Jul 2024 — now",
+    heading: "Senior Frontend Developer",
+    subheading: "Space307",
+    items: [
+      "Led the rewrite of 40+ landing pages to Astro, TypeScript, React and Svelte: +24% performance, +28% SEO, −43% First Contentful Paint.",
+      "Built an affiliate partners website from scratch that generated 22% of total GMV in its first quarter.",
+    ],
+  },
+  {
+    label: "Apr 2023 — Jul 2024",
+    heading: "Middle Frontend Developer",
+    subheading: "Space307",
+    items: ["Contributed to the redesign of landing pages and the main website, increasing GMV by 15%."],
+  },
+  {
+    label: "Jan 2022 — Mar 2023",
+    heading: "Frontend Developer",
+    subheading: "Montekrist Media",
+    items: ["Built 15+ websites and landing pages for clients with React, TypeScript and Next.js."],
+  },
+];
+
+const stack: InfoRow[] = [
+  { label: "Core", chips: ["JavaScript", "TypeScript", "HTML", "CSS", "SCSS"] },
+  { label: "Frameworks & state", chips: ["React", "Next.js", "Astro", "Svelte", "Redux", "Effector"] },
+  { label: "Testing & tooling", chips: ["Vitest", "Git", "CI/CD", "Vite", "Figma"] },
+  { label: "AI tooling", chips: ["Claude Code", "Codex", "Agentic development", "Skills & plugins", "Subagent workflows"] },
+  {
+    label: "Practices",
+    chips: ["Performance optimization", "Lighthouse", "Core Web Vitals", "Responsive design", "Accessibility", "Mentoring", "Code review", "Onboarding"],
+  },
+  { label: "Machine learning", chips: ["Python", "fastai", "ONNX", "FastAPI"] },
+];
+
+---
+
+<BaseLayout title="About" description="Senior frontend developer: experience, stack and contacts." active="about">
+  <Stack gap="tight">
+    <AboutIntro />
+    <InfoRows title="Experience" rows={experience} />
+    <InfoRows title="Stack" rows={stack} />
+  </Stack>
+</BaseLayout>

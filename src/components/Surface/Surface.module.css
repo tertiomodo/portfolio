@@ -1,0 +1,24 @@
+.surface {
+  padding: 40px;
+  border-radius: var(--radius-xl);
+  background: var(--color-surface);
+}
+
+.large {
+  padding: 56px;
+}
+
+.article {
+  padding: 56px 64px 72px;
+}
+
+@media (max-width: 640px) {
+  .surface,
+  .large {
+    padding: 28px 22px;
+  }
+
+  .article {
+    padding: 28px 20px 36px;
+  }
+}

@@ -1,0 +1,91 @@
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-block-end: 24px;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tagButton {
+  block-size: 40px;
+  padding-inline: 14px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--color-surface);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.tagButton[aria-pressed="true"] {
+  background: var(--color-text);
+  color: var(--color-inverse);
+}
+
+.count {
+  margin-inline-start: 4px;
+  color: var(--color-muted);
+}
+
+.tagButton[aria-pressed="true"] .count {
+  color: inherit;
+  opacity: 0.6;
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  inline-size: 300px;
+  max-inline-size: 100%;
+  block-size: 44px;
+  padding-inline: 16px;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-muted);
+}
+
+.searchInput {
+  inline-size: 100%;
+  border: 0;
+  outline: none;
+  background: transparent;
+  font-size: 15px;
+  color: var(--color-text);
+}
+
+.search:focus-within {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  gap: var(--card-gap);
+}
+
+.empty {
+  padding: 48px;
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  font-size: 15px;
+  text-align: center;
+  color: var(--color-muted);
+}
+
+.visuallyHidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

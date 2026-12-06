@@ -1,0 +1,32 @@
+---
+import type { GetStaticPaths } from "astro";
+import { getEntries, render, type CollectionEntry } from "astro:content";
+import BaseLayout from "@layouts/BaseLayout.astro";
+import ArticleLayout from "@components/ArticleLayout/ArticleLayout.astro";
+import ProjectHeader from "@components/ProjectHeader/ProjectHeader.astro";
+import RelatedPosts from "@components/RelatedPosts/RelatedPosts.astro";
+import Prose from "@components/Prose/Prose.astro";
+import { getProjects, hasCaseStudy } from "@utils/collections";
+import "katex/dist/katex.min.css";
+
+export const getStaticPaths = (async () => {
+  const projects = await getProjects();
+  return projects.filter(hasCaseStudy).map((project) => ({ params: { slug: project.id }, props: { project } }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  project: CollectionEntry<"projects">;
+}
+
+const { project } = Astro.props;
+const { Content } = await render(project);
+const related = (await getEntries(project.data.relatedPosts)).filter((post) => import.meta.env.DEV || !post.data.draft);
+---
+
+<BaseLayout title={project.data.title} description={project.data.summary} type="article" active="projects">
+  <ArticleLayout>
+    <ProjectHeader slot="header" project={project} />
+    <Prose><Content /></Prose>
+    <RelatedPosts slot="after" posts={related} />
+  </ArticleLayout>
+</BaseLayout>

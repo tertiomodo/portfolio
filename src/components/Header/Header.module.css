@@ -1,0 +1,50 @@
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-block-start: 24px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  inline-size: 48px;
+  block-size: 48px;
+  color: var(--color-text);
+  transition: none;
+}
+
+.logo:hover {
+  color: var(--color-text);
+}
+
+.nav {
+  display: flex;
+  gap: 2px;
+  padding: 4px;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+}
+
+.link {
+  padding: 10px 16px;
+  border-radius: var(--radius-pill);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.active {
+  background: var(--color-bg);
+}
+
+@media (max-width: 640px) {
+  .header {
+    padding-block-start: 16px;
+  }
+
+  .link {
+    padding-inline: 14px;
+  }
+}

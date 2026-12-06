@@ -1,0 +1,41 @@
+---
+import { Image } from "astro:assets";
+import Icon from "@components/Icon/Icon.astro";
+import Surface from "@components/Surface/Surface.astro";
+import avatar from "@assets/avatar.jpg";
+import { site, socials } from "@data/site";
+import styles from "./AboutIntro.module.css";
+---
+
+<Surface size="large" class={styles.intro}>
+  <div class={styles.head}>
+    <Image src={avatar} alt={site.name} class={styles.photo} width={272} height={272} loading="eager" />
+    <div class={styles.identity}>
+      <h1 class={styles.name}>{site.name}</h1>
+      <p class={styles.role}>{site.role}</p>
+      <p class={styles.status}>Open to remote &amp; relocation</p>
+    </div>
+  </div>
+  <p class={styles.text}>
+    React frontend developer with five years of experience. I specialize in building high-performance user interfaces,
+    improving accessibility and loading metrics, and implementing modern frontend architectures.
+  </p>
+  <p class={styles.text}>
+    I use agentic development with Claude Code and Codex daily to ship faster without trading off code quality. Outside
+    of work I build my own projects and write about what I find interesting.
+  </p>
+  <div class={styles.actions}>
+    <a href={site.cv} class={styles.cv} download>Download CV</a>
+    <ul class={styles.socials}>
+      {
+        socials.map(({ label, href, icon }) => (
+          <li>
+            <a href={href} class={styles.social} aria-label={label}>
+              <Icon name={icon} size={19} />
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</Surface>

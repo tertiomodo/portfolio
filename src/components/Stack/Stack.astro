@@ -1,0 +1,14 @@
+---
+import styles from "./Stack.module.css";
+
+interface Props {
+  /** `section` separates page sections, `tight` stacks cards. */
+  gap?: "section" | "tight";
+}
+
+const { gap = "section" } = Astro.props;
+---
+
+<div class:list={[styles.stack, gap === "tight" && styles.tight]}>
+  <slot />
+</div>

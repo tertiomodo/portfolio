@@ -1,0 +1,26 @@
+---
+import type { CollectionEntry } from "astro:content";
+import ArticleCover from "@components/ArticleCover/ArticleCover.astro";
+import BackLink from "@components/BackLink/BackLink.astro";
+import Tag from "@components/Tag/Tag.astro";
+import { formatDate } from "@utils/format";
+import { readingTime } from "@utils/reading-time";
+import styles from "./PostHeader.module.css";
+
+interface Props {
+  post: CollectionEntry<"blog">;
+}
+
+const { post } = Astro.props;
+const { title, description, date, tags, cover, coverPosition } = post.data;
+const minutes = readingTime(post.body ?? "");
+---
+
+<header class={styles.header}>
+  <BackLink href="/blog/" label="Blog" />
+  <div class={styles.tags}>{tags.map((tag) => <Tag tag={tag} href={`/blog/?tag=${tag}`} />)}</div>
+  <h1 class={styles.title}>{title}</h1>
+  <p class={styles.lead}>{description}</p>
+  {cover && <ArticleCover src={cover} alt="" position={coverPosition} />}
+  <p class={styles.meta}><time datetime={date.toISOString()}>{formatDate(date)}</time> · {minutes} min read</p>
+</header>

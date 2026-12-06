@@ -1,0 +1,15 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import PageHeader from "@components/PageHeader/PageHeader.astro";
+import BlogBrowser from "@components/BlogBrowser/BlogBrowser.astro";
+import { getPosts } from "@utils/collections";
+
+const posts = await getPosts();
+const description =
+  "Articles and notes about everything I like, programming, machine learning, math and more";
+---
+
+<BaseLayout title="Blog" description={description} active="blog">
+  <PageHeader title="Blog">{description}</PageHeader>
+  <BlogBrowser posts={posts} />
+</BaseLayout>

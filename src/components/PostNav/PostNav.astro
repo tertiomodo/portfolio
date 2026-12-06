@@ -1,0 +1,35 @@
+---
+import type { CollectionEntry } from "astro:content";
+import Icon from "@components/Icon/Icon.astro";
+import styles from "./PostNav.module.css";
+
+interface Props {
+  previous?: CollectionEntry<"blog">;
+  next?: CollectionEntry<"blog">;
+}
+
+const { previous, next } = Astro.props;
+---
+
+{
+  (previous || next) && (
+    <nav class={styles.nav} aria-label="More posts">
+      {previous && (
+        <a href={`/blog/${previous.id}/`} class={styles.link} rel="prev">
+          <span class={styles.label}>
+            <Icon name="chevron-left" /> Previous
+          </span>
+          <span class={styles.title}>{previous.data.title}</span>
+        </a>
+      )}
+      {next && (
+        <a href={`/blog/${next.id}/`} class:list={[styles.link, styles.next]} rel="next">
+          <span class={styles.label}>
+            Next <Icon name="chevron-right" />
+          </span>
+          <span class={styles.title}>{next.data.title}</span>
+        </a>
+      )}
+    </nav>
+  )
+}

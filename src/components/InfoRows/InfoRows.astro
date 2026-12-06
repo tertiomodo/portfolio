@@ -1,0 +1,57 @@
+---
+import Surface from "@components/Surface/Surface.astro";
+import styles from "./InfoRows.module.css";
+
+export interface InfoRow {
+  label: string;
+  heading?: string;
+  /** Shown after the heading in a muted color, e.g. the company. */
+  subheading?: string;
+  text?: string;
+  items?: string[];
+  chips?: string[];
+}
+
+interface Props {
+  title: string;
+  rows: InfoRow[];
+}
+
+const { title, rows } = Astro.props;
+---
+
+<Surface class={styles.block}>
+  <h2 class={styles.title}>{title}</h2>
+  <dl class={styles.rows}>
+    {
+      rows.map(({ label, heading, subheading, text, items, chips }) => (
+        <div class={styles.row}>
+          <dt class={styles.label}>{label}</dt>
+          <dd class={styles.content}>
+            {heading && (
+              <span class={styles.heading}>
+                {heading}
+                {subheading && <span class={styles.subheading}> · {subheading}</span>}
+              </span>
+            )}
+            {text && <span class={styles.text}>{text}</span>}
+            {items && (
+              <ul class={styles.items}>
+                {items.map((item) => (
+                  <li class={styles.item}>{item}</li>
+                ))}
+              </ul>
+            )}
+            {chips && (
+              <ul class={styles.chips}>
+                {chips.map((chip) => (
+                  <li class={styles.chip}>{chip}</li>
+                ))}
+              </ul>
+            )}
+          </dd>
+        </div>
+      ))
+    }
+  </dl>
+</Surface>

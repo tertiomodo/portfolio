@@ -1,0 +1,52 @@
+.hero {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.greeting {
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--color-muted);
+}
+
+.title {
+  max-inline-size: 820px;
+  font-family: var(--font-display);
+  font-size: 56px;
+  font-weight: 500;
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+}
+
+.text {
+  max-inline-size: 640px;
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--color-muted);
+}
+
+.more {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  align-self: flex-start;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+@media (max-width: 640px) {
+  .greeting {
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--color-muted);
+}
+
+.title {
+    font-size: 34px;
+  }
+
+  .text {
+    font-size: 16px;
+  }
+}

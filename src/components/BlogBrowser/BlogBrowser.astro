@@ -1,0 +1,69 @@
+---
+import type { CollectionEntry } from "astro:content";
+import PostCard from "@components/PostCard/PostCard.astro";
+import { tagLabel } from "@utils/format";
+import styles from "./BlogBrowser.module.css";
+
+interface Props {
+  posts: CollectionEntry<"blog">[];
+}
+
+const { posts } = Astro.props;
+
+const counts = new Map<string, number>();
+for (const post of posts) {
+  for (const tag of post.data.tags) counts.set(tag, (counts.get(tag) ?? 0) + 1);
+}
+const tags = [
+  { id: "all", label: "All", count: posts.length },
+  ...[...counts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([id, count]) => ({ id, label: tagLabel(id), count })),
+];
+
+const searchText = (post: CollectionEntry<"blog">): string =>
+  [post.data.title, post.data.description, ...post.data.tags].join(" ").toLowerCase();
+---
+
+{
+  posts.length === 0 ? (
+    <p class={styles.empty}>No posts yet — the first one is on its way.</p>
+  ) : (
+<blog-browser>
+  <div class={styles.toolbar}>
+    <div class={styles.tags} role="group" aria-label="Filter by tag">
+      {
+        tags.map(({ id, label, count }) => (
+          <button type="button" class={styles.tagButton} data-tag={id} aria-pressed={id === "all" ? "true" : "false"}>
+            {label}
+            <span class={styles.count}>{count}</span>
+          </button>
+        ))
+      }
+    </div>
+    <label class={styles.search}>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"></circle>
+        <path d="m20 20-3.5-3.5"></path>
+      </svg>
+      <span class={styles.visuallyHidden}>Search posts</span>
+      <input type="search" class={styles.searchInput} placeholder="Search posts" autocomplete="off" data-search />
+    </label>
+  </div>
+  <ul class={styles.grid}>
+    {
+      posts.map((post) => (
+        <li data-post data-tags={post.data.tags.join(" ")} data-text={searchText(post)}>
+          <PostCard post={post} showExcerpt headingLevel="h2" />
+        </li>
+      ))
+    }
+  </ul>
+  <p class={styles.empty} data-empty hidden>No posts match. Try another tag or search term.</p>
+</blog-browser>
+  )
+}
+
+<script>
+  import { BlogBrowser } from "./blog-browser.ts";
+
+  customElements.define("blog-browser", BlogBrowser);
+</script>

@@ -1,0 +1,8 @@
+.tag {
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--color-bg);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.5;
+}

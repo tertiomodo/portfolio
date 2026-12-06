@@ -1,0 +1,14 @@
+---
+import Surface from "@components/Surface/Surface.astro";
+import styles from "./ArticleLayout.module.css";
+---
+
+<div class={styles.stack}>
+  <Surface as="article" size="article">
+    <div class={styles.column}>
+      <slot name="header" />
+      <slot />
+    </div>
+  </Surface>
+  <slot name="after" />
+</div>

@@ -1,0 +1,15 @@
+---
+import { tagLabel } from "@utils/format";
+import styles from "./Tag.module.css";
+
+interface Props {
+  tag: string;
+  /** Renders a link when set; leave empty inside another link. */
+  href?: string;
+}
+
+const { tag, href } = Astro.props;
+const Element = href ? "a" : "span";
+---
+
+<Element href={href} class={styles.tag}>{tagLabel(tag)}</Element>

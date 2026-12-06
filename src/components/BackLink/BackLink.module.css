@@ -1,0 +1,9 @@
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  align-self: flex-start;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-muted);
+}

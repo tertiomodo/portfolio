@@ -1,0 +1,24 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import PageHeader from "@components/PageHeader/PageHeader.astro";
+import ProjectDetailCard from "@components/ProjectDetailCard/ProjectDetailCard.astro";
+import Stack from "@components/Stack/Stack.astro";
+import { getProjects } from "@utils/collections";
+
+const projects = await getProjects();
+---
+
+<BaseLayout
+  title="Projects"
+  description="Here is verything I build — finished apps and experiments"
+  active="projects"
+>
+  <PageHeader title="Projects">
+    Here is verything I build — finished apps and experiments
+  </PageHeader>
+  <Stack gap="tight">
+    {projects.map((project) => (
+      <ProjectDetailCard project={project} />
+    ))}
+  </Stack>
+</BaseLayout>

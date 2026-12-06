@@ -1,0 +1,31 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { formatDate } from "@utils/format";
+import styles from "./RelatedPosts.module.css";
+
+interface Props {
+  posts: CollectionEntry<"blog">[];
+}
+
+const { posts } = Astro.props;
+---
+
+{
+  posts.length > 0 && (
+    <section class={styles.section}>
+      <h2 class={styles.title}>Posts about this project</h2>
+      <ul class={styles.list}>
+        {posts.map((post) => (
+          <li class={styles.item}>
+            <a href={`/blog/${post.id}/`} class={styles.link}>
+              <span class={styles.postTitle}>{post.data.title}</span>
+              <time class={styles.date} datetime={post.data.date.toISOString()}>
+                {formatDate(post.data.date)}
+              </time>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}

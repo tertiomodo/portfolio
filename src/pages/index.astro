@@ -1,0 +1,48 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import HomeHero from "@components/HomeHero/HomeHero.astro";
+import Section from "@components/Section/Section.astro";
+import PostCard from "@components/PostCard/PostCard.astro";
+import ProjectCard from "@components/ProjectCard/ProjectCard.astro";
+import AllTile from "@components/AllTile/AllTile.astro";
+import Stack from "@components/Stack/Stack.astro";
+import { getPosts, getProjects } from "@utils/collections";
+import { site, socials } from "@data/site";
+
+const posts = await getPosts();
+const projects = await getProjects();
+const featured = projects.filter((project) => project.data.featured).slice(0, 2);
+const plural = (count: number, word: string): string => `${count} ${word}${count === 1 ? "" : "s"}`;
+
+const person = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: site.name,
+  jobTitle: "Senior Frontend Developer",
+  url: Astro.site?.href,
+  image: new URL("/profile_picture.jpg", Astro.site).href,
+  email: `mailto:${site.email}`,
+  address: { "@type": "PostalAddress", addressLocality: "Tashkent", addressCountry: "UZ" },
+  sameAs: socials.filter(({ icon }) => icon !== "email").map(({ href }) => href),
+};
+---
+
+<BaseLayout jsonLd={person}>
+  <Stack>
+    <HomeHero />
+    {
+      posts.length > 0 && (
+        <Section title="Latest posts">
+          {posts.slice(0, 2).map((post) => (
+            <PostCard post={post} />
+          ))}
+          <AllTile href="/blog/" label="All posts" count={plural(posts.length, "post")} />
+        </Section>
+      )
+    }
+    <Section title="Projects">
+      {featured.map((project) => <ProjectCard project={project} />)}
+      <AllTile href="/projects/" label="All projects" count={plural(projects.length, "project")} />
+    </Section>
+  </Stack>
+</BaseLayout>

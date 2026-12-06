@@ -1,0 +1,87 @@
+.block {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.rows {
+  display: flex;
+  flex-direction: column;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 24px;
+  padding-block: 16px;
+  border-block-start: 1px solid var(--color-line);
+}
+
+.label {
+  flex: 0 0 160px;
+  font-size: 14px;
+  color: var(--color-muted);
+}
+
+.content {
+  flex: 1 1 360px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.heading {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.subheading {
+  font-weight: 400;
+  color: var(--color-muted);
+}
+
+.items {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--color-body);
+}
+
+.item {
+  display: flex;
+  gap: 10px;
+}
+
+.item::before {
+  content: "—";
+  color: var(--color-accent);
+}
+
+.text {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--color-body);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chip {
+  padding: 6px 12px;
+  border-radius: 10px;
+  background: var(--color-bg);
+  font-size: 14px;
+  font-weight: 500;
+}

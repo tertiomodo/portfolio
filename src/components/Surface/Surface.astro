@@ -1,0 +1,16 @@
+---
+import type { HTMLTag } from "astro/types";
+import styles from "./Surface.module.css";
+
+interface Props {
+  as?: HTMLTag;
+  size?: "default" | "large" | "article";
+  class?: string;
+}
+
+const { as: Element = "section", size = "default", class: className } = Astro.props;
+---
+
+<Element class:list={[styles.surface, size !== "default" && styles[size], className]}>
+  <slot />
+</Element>

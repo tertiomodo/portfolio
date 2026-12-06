@@ -1,0 +1,18 @@
+---
+import Icon from "@components/Icon/Icon.astro";
+import Surface from "@components/Surface/Surface.astro";
+import styles from "./HomeHero.module.css";
+---
+
+<Surface size="large" class={styles.hero}>
+  <p class={styles.greeting}>Hi, I’m Alex</p>
+  <h1 class={styles.title}>I build complex websites and web interfaces</h1>
+  <p class={styles.text}>
+    Senior frontend engineer with five years of experience across fintech and
+    agency work. Here I share my projects and write about whatever I find
+    interesting — machine learning, math, programming and more
+  </p>
+  <a href="/about/" class={styles.more}>
+    More about me <Icon name="chevron-right" />
+  </a>
+</Surface>

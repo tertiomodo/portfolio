@@ -1,0 +1,13 @@
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.item {
+  padding: 4px 10px;
+  border-radius: var(--radius-xs);
+  background: var(--color-bg);
+  font-size: 12px;
+  font-weight: 500;
+}

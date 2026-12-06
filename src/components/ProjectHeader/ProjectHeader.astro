@@ -1,0 +1,39 @@
+---
+import type { CollectionEntry } from "astro:content";
+import ArticleCover from "@components/ArticleCover/ArticleCover.astro";
+import BackLink from "@components/BackLink/BackLink.astro";
+import Icon from "@components/Icon/Icon.astro";
+import StackList from "@components/StackList/StackList.astro";
+import styles from "./ProjectHeader.module.css";
+
+interface Props {
+  project: CollectionEntry<"projects">;
+}
+
+const { project } = Astro.props;
+const { title, description, cover, coverPosition, stack, links } = project.data;
+const buttons = [
+  links.demo && { label: "Live demo", href: links.demo },
+  links.repo && { label: "Source", href: links.repo },
+  links.trespiral && { label: "On trespiral.com", href: links.trespiral },
+].filter((button): button is { label: string; href: string } => Boolean(button));
+---
+
+<header class={styles.header}>
+  <BackLink href="/projects/" label="All projects" />
+  <h1 class={styles.title}>{title}</h1>
+  <p class={styles.lead}>{description}</p>
+  <ArticleCover src={cover} alt={title} position={coverPosition} />
+  <StackList items={stack} />
+  {
+    buttons.length > 0 && (
+      <div class={styles.links}>
+        {buttons.map(({ label, href }, index) => (
+          <a href={href} class:list={[styles.button, index === 0 && styles.primary]} target="_blank" rel="noopener noreferrer">
+            {label} <Icon name="external" size={12} />
+          </a>
+        ))}
+      </div>
+    )
+  }
+</header>

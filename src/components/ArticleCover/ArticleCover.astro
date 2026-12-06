@@ -1,0 +1,15 @@
+---
+import type { ImageMetadata } from "astro";
+import Cover from "@components/Cover/Cover.astro";
+import styles from "./ArticleCover.module.css";
+
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  position?: string;
+}
+
+const { src, alt, position } = Astro.props;
+---
+
+<Cover src={src} alt={alt} position={position} class={styles.cover} widths={[656, 1312]} sizes="(max-width: 640px) 100vw, 656px" priority />

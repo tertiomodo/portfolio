@@ -1,0 +1,58 @@
+---
+import type { CollectionEntry } from "astro:content";
+import Cover from "@components/Cover/Cover.astro";
+import Icon, { type IconName } from "@components/Icon/Icon.astro";
+import StackList from "@components/StackList/StackList.astro";
+import { hasCaseStudy } from "@utils/collections";
+import styles from "./ProjectDetailCard.module.css";
+
+interface Props {
+  project: CollectionEntry<"projects">;
+  class?: string;
+}
+
+const { project, class: className } = Astro.props;
+const { title, description, cover, coverPosition, highlights, stack, links } = project.data;
+
+const buttons: { label: string; href: string; icon: IconName; external: boolean }[] = [
+  ...(links.demo ? [{ label: "Live demo", href: links.demo, icon: "external" as const, external: true }] : []),
+  ...(links.repo ? [{ label: "Source", href: links.repo, icon: "external" as const, external: true }] : []),
+  ...(links.trespiral ? [{ label: "On trespiral.com", href: links.trespiral, icon: "external" as const, external: true }] : []),
+  ...(hasCaseStudy(project) ? [{ label: "Case study", href: `/projects/${project.id}/`, icon: "chevron-right" as const, external: false }] : []),
+];
+---
+
+<article id={project.id} class:list={[className, styles.card]}>
+  <div class={styles.media}>
+    <Cover src={cover} alt={title} position={coverPosition} class={styles.cover} widths={[480, 960]} sizes="(max-width: 640px) 100vw, 460px" />
+  </div>
+  <div class={styles.body}>
+    <h2 class={styles.title}>{title}</h2>
+    <p class={styles.description}>{description}</p>
+    {
+      highlights.length > 0 && (
+        <ul class={styles.highlights}>
+          {highlights.map((item) => (
+            <li class={styles.highlight}>{item}</li>
+          ))}
+        </ul>
+      )
+    }
+    <StackList items={stack} />
+    <div class={styles.links}>
+      {
+        buttons.map(({ label, href, icon, external }, index) => (
+          <a
+            href={href}
+            class:list={[styles.button, index === 0 && styles.primary]}
+            target={external ? "_blank" : undefined}
+            rel={external ? "noopener noreferrer" : undefined}
+          >
+            {label}
+            <Icon name={icon} size={icon === "external" ? 12 : 14} />
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</article>
